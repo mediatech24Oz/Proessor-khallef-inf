@@ -43,11 +43,20 @@ body{font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f1f5f9;c
 #side.open{display:block}
 }
 @media print{#top,#side{display:none}#app{display:block;height:auto}.view{display:none}.view.show{display:block}}
+#gate{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:#1e3a8a;display:flex;align-items:center;justify-content:center}
+.gbox{background:#ffffff;border-radius:14px;padding:28px 24px;width:92%;max-width:380px;text-align:center}
+.gbox h2{margin:0 0 6px;color:#1e3a8a;font-size:22px}
+.gbox p{margin:0 0 14px;color:#475569}
+.gbox input{width:100%;padding:12px;font-size:18px;border:2px solid #94a3b8;border-radius:8px;text-align:center;font-family:inherit}
+.gbox button{margin-top:12px;width:100%;padding:12px;font-size:18px;background:#2563eb;color:#ffffff;border:0;border-radius:8px;cursor:pointer;font-family:inherit}
+#gerr{color:#b91c1c;margin-top:10px;min-height:22px;font-size:15px}
+#app.locked,#top.locked{display:none}
 </style>
 </head>
 <body>
-<div id="top"><h1>📚 دروس ومحاكيات الفصل الأول – المعلوماتية</h1><button id="menu">☰ القائمة</button></div>
-<div id="app">
+<div id="gate"><div class="gbox"><h2>🔒 دروس المعلوماتية</h2><p>اكتب رقم التعريف الخاص بك للدخول</p><input id="gname" type="text" inputmode="numeric" dir="ltr" placeholder="رقم التعريف" autocomplete="off"><button id="gbtn">دخول</button><div id="gerr"></div></div></div>
+<div id="top" class="locked"><h1>📚 دروس ومحاكيات الفصل الأول – المعلوماتية</h1><button id="menu">☰ القائمة</button></div>
+<div id="app" class="locked">
 <div id="side"><a href="#" data-v="H"><b>🏠</b> الرئيسية</a><div class="grp">📖 الدروس</div><a href="#" data-v="L1"><b>1</b> تجميع الحاسوب</a><a href="#" data-v="L2"><b>2</b> تقنية المعلومات (TIC)</a><a href="#" data-v="L3"><b>3</b> نظام التشغيل</a><a href="#" data-v="L4"><b>4</b> لوحة التحكم</a><a href="#" data-v="L5"><b>5</b> حماية الحاسوب</a><a href="#" data-v="L6"><b>6</b> الشبكة المحلية</a><div class="grp">🖥️ المحاكيات</div><a href="#" data-v="S0" data-sim="1"><b>▶</b> تثبيت ويندوز 10 (محاكي للمبتدئين)</a><a href="#" data-v="S1" data-sim="1"><b>▶</b> تحدي تثبيت نظام التشغيل والتهيئة</a><a href="#" data-v="S2" data-sim="1"><b>▶</b> محاكي الشبكة المحلية</a><div class="grp">📝 اختبارات ومعالجة</div><a href="#" data-v="S3" data-sim="1"><b>▶</b> اختبار تطبيقي: تثبيت ويندوز 10 (علوم)</a><a href="#" data-v="S4" data-sim="1"><b>▶</b> اختبار تطبيقي 2: إعدادات ويندوز 10 (آداب)</a><a href="#" data-v="S5" data-sim="1"><b>▶</b> معالجة بيداغوجية: تجميع الحاسوب وتثبيت النظام</a><a href="#" data-v="S6" data-sim="1"><b>▶</b> وضعية إدماجية: لوحة التحكم وحماية الحاسوب</a></div>
 <div id="main">
 <section id="H" class="view show" ><div id="home"><h2>مرحباً بكم</h2><p>اختر درساً أو محاكياً من القائمة.</p><div class="tiles" id="tiles"></div></div></section>
@@ -3551,6 +3560,52 @@ function finish(auto){
 <\/html>
 </script></section>
 </div></div>
+<script>
+(function(){
+var HS="01333375f196cafe30fca52f,085ff2756b1cb19c5697c3b9,0b86b17da1aead1ec1addcce,0fde8b9a36ece942434f73ea,10e48cac2a9845f5ded11fe3,10f6cae866db39dcf66744a9,12026411bdcddcb44b78d5e7,1b79e239b19aaf17ab036ca3,1be4bb40b118ccf1c6965fa3,1bfad08ce2c7fe00e597d360,1c903c45f651ae701c768c55,1d61200b3f470a8546841898,2036bf8f77e49486db09d1d8,208f359a76a9d81bc3267d8b,24fdc06a18cad03a6b24cdb9,25a978e9eb962b8fc15e9500,26d2bd5b76a5f03bbca5185c,274caf2a2c448ca0d645d418,285b4271954e7b8dc48c862b,2d33dd61db41b5a04f3dfa70,2fa68cd739f0eeeab63d9b15,30c40e11ea5fd042cee4dcd6,32889717e6333daa7e8b3251,33e8755666c2b025ec175d1e,348d899d03ac51820907effb,35d98349b8ccc46b8073e693,3817c1ed3dd791d24c76c195,39627e35a3aec4005aecf73a,3be0da666a9f5e6e874290cc,3c21a029a0fa1dcaccfd8073,449cc8274b5e7822f096261b,455a49fe1f4b8d82feabf822,48a6f2cf2bf8cffb6b189acb,4d18a464608ec66400f1d7a9,4e81c3cf9c4fffc9797d8de2,4e86341a0b4b3b541c0d0741,507405d5a0c2e05f7e66f01d,53c84a9a14d275b8a6591d70,53ee9d5a8a03c41102ac21ee,5cbbdc6a97f38e6890387263,5e48a7f08370bb4f103a94a7,6058dde0c889970bd08766d3,636eb8607ae9b1d14af27654,676b90268d08dcc25688fd41,69b46db6821b4d26742e3151,6c05f0607de68e9756189074,6cf840a6aac9b2d38eb0172b,6dadbfc15f37836f4e3ce35c,70c187b90558986ce3d3ad26,71f5f2916ba6b01861438435,73b749553ae862431337960e,768f7c2c3d9006ef7bbe13b7,7a82c8e9220912fec20087d7,7b4894a599d632700aa7af39,84c049463d75fdd615df9727,85a49ebdf3e05ca9a5466ef3,8980c9da8402b3740cc929b0,8b1363ecdc2f387635726fe3,8b6ab56a5fbef168cc10470c,90081ec4b230fd50eacfc438,93dc779609e4da65d9467a20,99d93be4cbcfab094da3dc05,9ec066e9e04f0aa420fb5e05,a3545757de4845bd4358dae9,a4505cf6ab0244ac05968c1a,a459153d962d802b94ad7d01,a8e468e86311c1ab82278dd8,aaf00ca8da7f5013acab9bf5,adce0f1a82ef8f062bc0ab0b,af1bd7095a022901b9e65b7b,af3459726c34043ebb7827bb,b00c481aeb7861c408437f1b,b1964f2e228c7ffdbb01a577,b9d556233f1dc83d169c8aad,ba617cd900b4975b4ecb70d6,bddf2dc02921e1d8506c71b8,c0f74faa30c0385fb39cc516,c2927f9956f6fee1a116b479,c6ada6afe046b67c9f61a730,cde4734a71e73b338907448e,d38851bb4bd4dafd6904916b,d96d8bd73ae079296c8d268e,d9ac4dfe1b9855446232d2e6,d9ff21cbaad8825b96c1d814,de082eb7e7a72370a681d5b0,e40e8e184a7ea088218f4ab8,e8bca57a03cc91661b5bb7ac,e9662555dac6a2528e5a76f0,ebdca4dc27dba312c391ee68,ec9fc09917c0a445bf742957,efec930fb1074ea87d0f315a,f30c0e5bfdbf771e048e80c5,f38ec5d5901f5bd357b2ba35,f3ea6c8a7eab0251ba55fc4f".split(",");
+var SALT="inf1as-2026|",IT=3000;
+function u8(s){return unescape(encodeURIComponent(s));}
+var K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];
+function rr(x,n){return(x>>>n)|(x<<(32-n));}
+function sha(s){
+ var b=[],i,j,l=s.length;
+ for(i=0;i<l;i++)b[i>>2]|=s.charCodeAt(i)<<(24-(i%4)*8);
+ b[l>>2]|=0x80<<(24-(l%4)*8);
+ b[(((l+8)>>6)+1)*16-1]=l*8;
+ var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+ for(i=0;i<b.length;i+=16){
+  var w=[],a=h.slice();
+  for(j=0;j<64;j++){
+   if(j<16)w[j]=b[i+j]|0;
+   else{var s0=rr(w[j-15],7)^rr(w[j-15],18)^(w[j-15]>>>3),s1=rr(w[j-2],17)^rr(w[j-2],19)^(w[j-2]>>>10);w[j]=(w[j-16]+s0+w[j-7]+s1)|0;}
+   var S1=rr(a[4],6)^rr(a[4],11)^rr(a[4],25),ch=(a[4]&a[5])^(~a[4]&a[6]),t1=(a[7]+S1+ch+K[j]+w[j])|0;
+   var S0=rr(a[0],2)^rr(a[0],13)^rr(a[0],22),mj=(a[0]&a[1])^(a[0]&a[2])^(a[1]&a[2]),t2=(S0+mj)|0;
+   a=[(t1+t2)|0,a[0],a[1],a[2],(a[3]+t1)|0,a[4],a[5],a[6]];
+  }
+  for(j=0;j<8;j++)h[j]=(h[j]+a[j])|0;
+ }
+ var o="";for(i=0;i<8;i++)o+=("00000000"+(h[i]>>>0).toString(16)).slice(-8);return o;
+}
+function norm(s){
+ s=s.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632;}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-1776;});
+ return s.replace(/\D/g,"");
+}
+function hh(s){var x=SALT+s,i;for(i=0;i<IT;i++)x=sha(u8(x));return x.substring(0,24);}
+function ok(name){var n=norm(name);if(n.length<10)return false;var h=hh(n),i;for(i=0;i<HS.length;i++)if(HS[i]===h)return true;return false;}
+function open(){document.getElementById("gate").style.display="none";document.getElementById("app").className="";document.getElementById("top").className="";}
+function tryIt(){
+ var v=document.getElementById("gname").value,e=document.getElementById("gerr");
+ e.innerHTML="";
+ setTimeout(function(){
+  if(ok(v)){try{sessionStorage.setItem("inf1as","1");}catch(x){}open();}
+  else e.innerHTML="الرقم غير موجود في القائمة. تأكد من رقم التعريف وأعد المحاولة.";
+ },20);
+}
+document.getElementById("gbtn").onclick=tryIt;
+document.getElementById("gname").onkeydown=function(e){if((e.keyCode||e.which)===13)tryIt();};
+try{if(sessionStorage.getItem("inf1as")==="1")open();}catch(x){}
+})();
+</script>
 <script>
 (function(){
 var links=document.querySelectorAll('#side a');
